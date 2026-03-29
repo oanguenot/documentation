@@ -253,6 +253,18 @@ The table below summarizes typical network requirements per use case. Values are
 > **Note — Speed test:** Before starting a production session, run a quick speed test to verify that latency is below 150 ms and bandwidth is at least a few Mbit/s in both directions. When available, also use the call center WebRTC application's built-in connection test page, which typically checks the microphone, bandwidth, and firewall configuration in one step.
 
 
+### VDI Environments
+
+Agents working inside a **Virtual Desktop Infrastructure** (Citrix, VMware Horizon, Microsoft AVD, etc.) must follow carefully the setup procedure provided by their IT department.
+
+VDI environments introduce a specific challenge for WebRTC: by default, all traffic, including real-time audio and video, is routed through the remote virtual machine and then sent back over the display protocol to the agent's physical device. This path adds significant latency and degrades call quality, as media streams were not designed to travel through a remote desktop session.
+
+To address this, most VDI platforms offer **media optimization plugins or redirection modes** that intercept WebRTC traffic and handle it locally on the agent's physical machine, bypassing the VDI server entirely for the media path. Citrix, for example, provides the **Citrix Workspace App** with HDX optimization for WebRTC; VMware Horizon offers a similar mechanism through the **Horizon Client** with media optimization enabled.
+
+When these optimizations are active and correctly configured, call quality is comparable to a native desktop setup.
+
+> **Note:** If you are working in a VDI environment and experiencing persistent audio issues, report it to IT first. The root cause is often a missing or misconfigured optimization plugin.
+
 ## Troubleshooting Guide
 
 This chapter provides a symptom-based troubleshooting reference for the most common call issues. Each section describes a specific symptom and lists the steps to follow in order, from the simplest check to the less obvious causes. 
